@@ -19,7 +19,7 @@ class HomeBody extends StatelessWidget {
             text: 'Logout',
             onPressed: () {
               AppServices.instance.sharedPreferences.clear();
-              GoRouter.of(context).pushReplacement(AppRoutes.home);
+              GoRouter.of(context).pushReplacement(AppRoutes.login);
             },
             mainColor: AppColors.kMainColor,
             secondColor: AppColors.kWhiteColor,

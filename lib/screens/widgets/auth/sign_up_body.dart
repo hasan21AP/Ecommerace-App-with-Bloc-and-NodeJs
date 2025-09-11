@@ -5,8 +5,9 @@ import 'package:ecomm_app/core/constants/images.dart';
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/core/constants/sytles.dart';
 import 'package:ecomm_app/core/customs/custom_spaces.dart';
+import 'package:ecomm_app/core/functions/custom_dialogs.dart';
 import 'package:ecomm_app/core/utils/size_config.dart';
-import 'package:ecomm_app/core/customs/models/auth/general_text_field_model.dart';
+import 'package:ecomm_app/core/customs/models/auth/general_text_field_models.dart';
 import 'package:ecomm_app/core/customs/models/auth/login_model/bottom_model.dart';
 import 'package:ecomm_app/core/customs/models/auth/password_text_field_model.dart';
 import 'package:ecomm_app/core/customs/models/button_models/button_model.dart';
@@ -28,11 +29,12 @@ class SignUpBody extends StatelessWidget {
 
             if (state is SignUpSuccess) {
               log("Model: ${state.user}");
-              controller.username.clear();
-              controller.email.clear();
-              controller.password.clear();
-              controller.rePassword.clear();
-              controller.goToLoginPage(context);
+              successDialog(
+                context: context,
+                onPressed: () {
+                  controller.goToLoginPage(context);
+                },
+              );
             }
             if (state is SignUpFailure) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -51,88 +53,78 @@ class SignUpBody extends StatelessWidget {
           },
           builder: (context, state) {
             final controller = context.read<SignUpCubit>();
-            log("Email ${controller.emailKey.currentState}");
             return Stack(
               alignment: Alignment.center,
               children: [
-                Column(
-                  children: [
-                    VerticalSpace(value: 8),
-                    Image.asset(AppImages.logo),
-                    VerticalSpace(value: 2),
-                    Text('Let’s Get Started', style: AppStyles.titleMedium),
-                    VerticalSpace(value: 1),
-                    Opacity(
-                      opacity: 0.7,
-                      child: Text(
-                        'Create an new account',
-                        style: AppStyles.labelSmall,
+                Form(
+                  key: controller.formKey,
+                  child: Column(
+                    children: [
+                      VerticalSpace(value: 8),
+                      Image.asset(AppImages.logo),
+                      VerticalSpace(value: 2),
+                      Text('Let’s Get Started', style: AppStyles.titleMedium),
+                      VerticalSpace(value: 1),
+                      Opacity(
+                        opacity: 0.7,
+                        child: Text(
+                          'Create an new account',
+                          style: AppStyles.labelSmall,
+                        ),
                       ),
-                    ),
-                    VerticalSpace(value: 3),
-                    GeneralTextFieldModel(
-                      icon: const Icon(Icons.person_2_outlined),
-                      validateType: 'username',
-                      hintText: 'Full Name',
-                      keyboardType: TextInputType.name,
-                      key: controller.usernameKey,
-                      myController: controller.username,
-                    ),
-                    const VerticalSpace(value: 1),
-                    GeneralTextFieldModel(
-                      icon: const Icon(Icons.email_outlined),
-                      validateType: 'email',
-                      hintText: 'Your Email',
-                      keyboardType: TextInputType.emailAddress,
-                      key: controller.emailKey,
-                      myController: controller.email,
-                    ),
-                    const VerticalSpace(value: 1),
-                    PasswordTextFieldModel(
-                      hintText: 'Password',
-                      validateType: 'password',
-                      key: controller.passwordKey,
-                      myController: controller.password,
-                    ),
-                    const VerticalSpace(value: 1),
-                    PasswordTextFieldModel(
-                      hintText: 'Re-Password',
-                      validateType: 'password',
-                      key: controller.rePasswordKey,
-                      myController: controller.rePassword,
-                    ),
-                    const VerticalSpace(value: 2),
-                    ElevatedButtonModel(
-                      text: 'Sign Up',
-                      onPressed: () async {
-                        if (controller.signUPValidation() &&
-                            controller.password.text ==
+                      VerticalSpace(value: 3),
+                      UsernameTextFieldModel(myController: controller.username),
+                      const VerticalSpace(value: 1),
+                      EmailTextFieldModel(myController: controller.email),
+                      const VerticalSpace(value: 1),
+                      PasswordTextFieldModel(
+                        hintText: 'Password',
+                        myController: controller.password,
+                      ),
+                      const VerticalSpace(value: 1),
+                      PasswordTextFieldModel(
+                        hintText: 'Re-Password',
+                        myController: controller.rePassword,
+                      ),
+                      const VerticalSpace(value: 2),
+                      ElevatedButtonModel(
+                        text: 'Sign Up',
+                        onPressed: () async {
+                          if (controller.signUPValidation()) {
+                            if (controller.password.text ==
                                 controller.rePassword.text) {
-                          await controller.signup(
-                            username: controller.username.text,
-                            email: controller.email.text,
-                            password: controller.password.text,
-                          );
-                        }
-                      },
-                    ),
-                    const VerticalSpace(value: 2),
-                    BottomSignModel(
-                      text: 'have a account?',
-                      onTapText: ' Login',
-                      onTap: () {
-                        GoRouter.of(context).pushReplacement(AppRoutes.login);
-                      },
-                    ),
-                    const VerticalSpace(value: 1),
-                    BottomSignModel(
-                      text: 'Are you Admin? ',
-                      onTapText: 'Admin',
-                      onTap: () {
-                        GoRouter.of(context).pushReplacement(AppRoutes.admin);
-                      },
-                    ),
-                  ],
+                              await controller.signup(
+                                username: controller.username.text,
+                                email: controller.email.text,
+                                password: controller.password.text,
+                              );
+                            } else {
+                              errorDialog(
+                                context: context,
+                                message: "Password doesn't match",
+                              );
+                            }
+                          }
+                        },
+                      ),
+                      const VerticalSpace(value: 2),
+                      BottomSignModel(
+                        text: 'have a account?',
+                        onTapText: ' Login',
+                        onTap: () {
+                          GoRouter.of(context).pushReplacement(AppRoutes.login);
+                        },
+                      ),
+                      const VerticalSpace(value: 1),
+                      BottomSignModel(
+                        text: 'Are you Admin? ',
+                        onTapText: 'Admin',
+                        onTap: () {
+                          GoRouter.of(context).pushReplacement(AppRoutes.admin);
+                        },
+                      ),
+                    ],
+                  ),
                 ),
                 if (state is SignUpLoading)
                   Container(

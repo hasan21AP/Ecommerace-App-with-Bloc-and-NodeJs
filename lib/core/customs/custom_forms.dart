@@ -8,7 +8,6 @@ class CustomTextFieldFormForUserName extends StatelessWidget {
     this.icon,
     this.onPressed,
     this.validator,
-    this.formKey,
     this.myController,
     this.hintText,
     this.textColor,
@@ -22,7 +21,6 @@ class CustomTextFieldFormForUserName extends StatelessWidget {
   final Widget? icon;
   final VoidCallback? onPressed;
   final String? Function(String?)? validator;
-  final Key? formKey;
   final TextEditingController? myController;
   final String? hintText;
   final Color? textColor;
@@ -32,38 +30,35 @@ class CustomTextFieldFormForUserName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: formKey,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: TextFormField(
-          controller: myController,
-          keyboardType: TextInputType.name,
-          autocorrect: true,
-          validator: validator,
-          decoration: InputDecoration(
-            prefixIcon: icon,
-            prefixIconColor: WidgetStateColor.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? iconFocusColor!
-                  : iconColor!,
-            ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 18),
-            labelText: text,
-            hintText: hintText,
-            floatingLabelAlignment: FloatingLabelAlignment.start,
-            border: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: 2),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: focusBorderColor!, width: 2),
-            ),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextFormField(
+        controller: myController,
+        keyboardType: TextInputType.name,
+        autocorrect: true,
+        validator: validator,
+        decoration: InputDecoration(
+          prefixIcon: icon,
+          prefixIconColor: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? iconFocusColor!
+                : iconColor!,
           ),
-          style: TextStyle(
-            color: textColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+          contentPadding: const EdgeInsets.symmetric(vertical: 18),
+          labelText: text,
+          hintText: hintText,
+          floatingLabelAlignment: FloatingLabelAlignment.start,
+          border: OutlineInputBorder(
+            borderSide: BorderSide(color: borderColor!, width: 2),
           ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: focusBorderColor!, width: 2),
+          ),
+        ),
+        style: TextStyle(
+          color: textColor,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -78,7 +73,6 @@ class CustomTextFieldFormForEmail extends StatelessWidget {
     this.icon,
     this.onPressed,
     this.validator,
-    this.formKey,
     this.myController,
     this.hintText,
     this.textColor,
@@ -94,7 +88,6 @@ class CustomTextFieldFormForEmail extends StatelessWidget {
   final Widget? icon;
   final VoidCallback? onPressed;
   final String? Function(String?)? validator;
-  final Key? formKey;
   final TextEditingController? myController;
   final String? hintText;
   final Color? textColor;
@@ -106,40 +99,36 @@ class CustomTextFieldFormForEmail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: formKey,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: TextFormField(
-          key: formKey,
-          controller: myController,
-          keyboardType: keyboardType,
-          autocorrect: true,
-          validator: validator,
-          decoration: InputDecoration(
-            prefixIcon: icon,
-            prefixIconColor: WidgetStateColor.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? iconFocusColor!
-                  : iconColor!,
-            ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 18),
-            labelText: text,
-            hintText: hintText,
-            hintStyle: hintStyle,
-            floatingLabelAlignment: FloatingLabelAlignment.start,
-            border: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: 2),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: focusBorderColor!, width: 2),
-            ),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextFormField(
+        controller: myController,
+        keyboardType: keyboardType,
+        autocorrect: true,
+        validator: validator,
+        decoration: InputDecoration(
+          prefixIcon: icon,
+          prefixIconColor: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? iconFocusColor!
+                : iconColor!,
           ),
-          style: TextStyle(
-            color: textColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+          contentPadding: const EdgeInsets.symmetric(vertical: 18),
+          labelText: text,
+          hintText: hintText,
+          hintStyle: hintStyle,
+          floatingLabelAlignment: FloatingLabelAlignment.start,
+          border: OutlineInputBorder(
+            borderSide: BorderSide(color: borderColor!, width: 2),
           ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: focusBorderColor!, width: 2),
+          ),
+        ),
+        style: TextStyle(
+          color: textColor,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -156,7 +145,6 @@ class CustomTextFieldFormForPassword extends StatelessWidget {
     this.obscureText,
     this.onTap,
     this.validator,
-    this.formKey,
     this.myController,
     this.hintText,
     this.textColor,
@@ -175,7 +163,6 @@ class CustomTextFieldFormForPassword extends StatelessWidget {
   final bool? obscureText;
   final VoidCallback? onTap;
   final String? Function(String?)? validator;
-  final Key? formKey;
   final TextEditingController? myController;
   final String? hintText;
   final Color? textColor;
@@ -186,47 +173,44 @@ class CustomTextFieldFormForPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: formKey,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: TextFormField(
-          controller: myController,
-          keyboardType: TextInputType.visiblePassword,
-          obscureText: obscureText!,
-          autocorrect: false,
-          validator: validator,
-          decoration: InputDecoration(
-            contentPadding: const EdgeInsets.symmetric(vertical: 18),
-            labelText: text,
-            hintText: hintText,
-            hintStyle: hintStyle,
-            prefixIcon: prefixIcon,
-            prefixIconColor: WidgetStateColor.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? iconFocusColor!
-                  : iconColor!,
-            ),
-            floatingLabelAlignment: FloatingLabelAlignment.start,
-            border: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: 2),
-            ),
-            floatingLabelStyle: TextStyle(color: focusColor),
-            suffixIcon: GestureDetector(onTap: onTap, child: Icon(sefixIcon!)),
-            suffixIconColor: WidgetStateColor.resolveWith(
-              (states) => states.contains(WidgetState.focused)
-                  ? iconFocusColor!
-                  : iconColor!,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: focusBorderColor!, width: 2),
-            ),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: TextFormField(
+        controller: myController,
+        keyboardType: TextInputType.visiblePassword,
+        obscureText: obscureText!,
+        autocorrect: false,
+        validator: validator,
+        decoration: InputDecoration(
+          contentPadding: const EdgeInsets.symmetric(vertical: 18),
+          labelText: text,
+          hintText: hintText,
+          hintStyle: hintStyle,
+          prefixIcon: prefixIcon,
+          prefixIconColor: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? iconFocusColor!
+                : iconColor!,
           ),
-          style: TextStyle(
-            color: textColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+          floatingLabelAlignment: FloatingLabelAlignment.start,
+          border: OutlineInputBorder(
+            borderSide: BorderSide(color: borderColor!, width: 2),
           ),
+          floatingLabelStyle: TextStyle(color: focusColor),
+          suffixIcon: GestureDetector(onTap: onTap, child: Icon(sefixIcon!)),
+          suffixIconColor: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.focused)
+                ? iconFocusColor!
+                : iconColor!,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: focusBorderColor!, width: 2),
+          ),
+        ),
+        style: TextStyle(
+          color: textColor,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

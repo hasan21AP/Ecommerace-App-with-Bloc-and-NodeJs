@@ -5,18 +5,10 @@ import 'package:ecomm_app/core/functions/validations.dart';
 import 'package:flutter/material.dart';
 
 class PasswordTextFieldModel extends StatefulWidget {
-  const PasswordTextFieldModel({
-    super.key,
-    this.formKey,
-    this.myController,
-    this.hintText,
-    this.validateType,
-  });
+  const PasswordTextFieldModel({super.key, this.myController, this.hintText});
 
-  final GlobalKey<FormState>? formKey;
   final TextEditingController? myController;
   final String? hintText;
-  final String? validateType;
 
   @override
   State<PasswordTextFieldModel> createState() => _PasswordTextFieldModelState();
@@ -27,9 +19,8 @@ class _PasswordTextFieldModelState extends State<PasswordTextFieldModel> {
   @override
   Widget build(BuildContext context) {
     return CustomTextFieldFormForPassword(
-      formKey: widget.formKey,
       validator: (val) {
-        return validInput(val!, 8, 30, widget.validateType!);
+        return validInput(val!, 8, 30, 'password');
       },
       myController: widget.myController,
       obscureText: passwordVisible,

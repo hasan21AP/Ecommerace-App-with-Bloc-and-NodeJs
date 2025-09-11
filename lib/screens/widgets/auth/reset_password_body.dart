@@ -1,7 +1,7 @@
 import 'package:ecomm_app/core/constants/images.dart';
 import 'package:ecomm_app/core/constants/sytles.dart';
 import 'package:ecomm_app/core/customs/custom_spaces.dart';
-import 'package:ecomm_app/core/customs/models/auth/general_text_field_model.dart';
+import 'package:ecomm_app/core/customs/models/auth/general_text_field_models.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordBody extends StatelessWidget {
@@ -27,12 +27,7 @@ class ResetPasswordBody extends StatelessWidget {
               ),
             ),
             VerticalSpace(value: 3),
-            GeneralTextFieldModel(
-              icon: const Icon(Icons.email_outlined),
-              validateType: 'email',
-              hintText: 'Your Email',
-              keyboardType: TextInputType.emailAddress,
-            ),
+            EmailTextFieldModel(),
           ],
         ),
       ),

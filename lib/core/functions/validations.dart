@@ -1,9 +1,6 @@
 import 'package:get/get.dart';
 
-validInput(String? val, int min, int max, String type) {
-  if (val == null) {
-    return 'Empty Field';
-  }
+validInput(String val, int min, int max, String type) {
   if (val.isEmpty) {
     return 'Empty Field';
   } else {

@@ -21,10 +21,6 @@ class EcommApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     log("Token: ${AppServices.instance.sharedPreferences.getString("token")}");
-    log("Token: ${AppServices.instance.sharedPreferences.getString("email")}");
-    log(
-      "Token: ${AppServices.instance.sharedPreferences.getString("password")}",
-    );
     SizeConfig().init(context);
     return MultiBlocProvider(
       providers: [

@@ -2,7 +2,7 @@ import 'package:ecomm_app/core/constants/images.dart';
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/core/constants/sytles.dart';
 import 'package:ecomm_app/core/customs/custom_spaces.dart';
-import 'package:ecomm_app/core/customs/models/auth/general_text_field_model.dart';
+import 'package:ecomm_app/core/customs/models/auth/general_text_field_models.dart';
 import 'package:ecomm_app/core/customs/models/auth/login_model/bottom_model.dart';
 import 'package:ecomm_app/core/customs/models/auth/password_text_field_model.dart';
 import 'package:ecomm_app/core/customs/models/button_models/button_model.dart';
@@ -30,12 +30,7 @@ class AdminBody extends StatelessWidget {
                 child: Text('Login as admin', style: AppStyles.labelSmall),
               ),
               VerticalSpace(value: 3),
-              GeneralTextFieldModel(
-                icon: const Icon(Icons.email_outlined),
-                validateType: 'email',
-                hintText: 'Your Email',
-                keyboardType: TextInputType.emailAddress,
-              ),
+              EmailTextFieldModel(),
               const VerticalSpace(value: 1),
               PasswordTextFieldModel(),
               const VerticalSpace(value: 2),

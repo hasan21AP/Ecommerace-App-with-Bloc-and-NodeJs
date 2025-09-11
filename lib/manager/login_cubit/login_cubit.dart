@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/data/api/auth_api.dart';
 import 'package:ecomm_app/data/models/user_model.dart';
@@ -11,15 +13,25 @@ part 'login_state.dart';
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitial());
 
-  final AuthApi authApi = AuthApi();
-  GlobalKey<FormState> emailKey = GlobalKey<FormState>();
-  GlobalKey<FormState> passwordKey = GlobalKey<FormState>();
+  final AuthApi _api = AuthApi();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController email = TextEditingController();
   TextEditingController password = TextEditingController();
 
+  bool loginValidation() {
+    FormState? formState = formKey.currentState;
+    if (formState!.validate()) {
+      log("Validation Success");
+      return true;
+    } else {
+      log("Validation Failed");
+      return false;
+    }
+  }
+
   Future<void> login({required String email, required String password}) async {
     emit(LoginLoading());
-    var result = await authApi.login(email: email, password: password);
+    var result = await _api.login(email: email, password: password);
     result.fold(
       (user) {
         emit(LoginSucess(user: user));
@@ -31,6 +43,8 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   void goToHomePage(BuildContext context) {
+    email.clear();
+    password.clear();
     GoRouter.of(context).pushReplacement(AppRoutes.home);
   }
 }
