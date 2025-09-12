@@ -30,7 +30,7 @@ class LoginBody extends StatelessWidget {
           listener: (context, state) {
             final controller = context.read<LoginCubit>();
             if (state is LoginSucess) {
-              log("Model: ${state.user}");
+              log("Model: ${state.user.email}");
               controller.goToHomePage(context);
             }
             if (state is LoginFailer) {
@@ -91,7 +91,9 @@ class LoginBody extends StatelessWidget {
                       LineSeparetionContainer(),
                       const VerticalSpace(value: 2),
                       ElevatedIconButtonModel(
-                        onPressed: () {},
+                        onPressed: () async {
+                          await controller.googleLogin();
+                        },
                         text: 'Login with Google',
                         icon: FontAwesomeIcons.google,
                         horizontalPadding: SizeConfig.screenWidth! * 0.22,

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ecomm_app/core/services/services.dart';
 import 'package:ecomm_app/core/utils/routes.dart';
 import 'package:ecomm_app/core/utils/size_config.dart';
@@ -20,7 +18,6 @@ class EcommApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    log("Token: ${AppServices.instance.sharedPreferences.getString("token")}");
     SizeConfig().init(context);
     return MultiBlocProvider(
       providers: [

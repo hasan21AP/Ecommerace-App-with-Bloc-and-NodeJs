@@ -14,6 +14,7 @@ class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitial());
 
   final AuthApi _api = AuthApi();
+  final GoogleAuthService _googleAuthService = GoogleAuthService();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController email = TextEditingController();
   TextEditingController password = TextEditingController();
@@ -32,6 +33,19 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> login({required String email, required String password}) async {
     emit(LoginLoading());
     var result = await _api.login(email: email, password: password);
+    result.fold(
+      (user) {
+        emit(LoginSucess(user: user));
+      },
+      (error) {
+        emit(LoginFailer(error: error));
+      },
+    );
+  }
+
+  Future<void> googleLogin() async {
+    emit(LoginLoading());
+    var result = await _googleAuthService.signIn();
     result.fold(
       (user) {
         emit(LoginSucess(user: user));
