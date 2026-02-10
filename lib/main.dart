@@ -1,8 +1,9 @@
 import 'package:ecomm_app/core/services/services.dart';
 import 'package:ecomm_app/core/utils/routes.dart';
 import 'package:ecomm_app/core/utils/size_config.dart';
-import 'package:ecomm_app/manager/login_cubit/login_cubit.dart';
-import 'package:ecomm_app/manager/sign_up_cubit/sign_up_cubit.dart';
+import 'package:ecomm_app/manager/login/login_cubit.dart';
+import 'package:ecomm_app/manager/reset_password/reset_password_cubit.dart';
+import 'package:ecomm_app/manager/sign_up/sign_up_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,6 +24,7 @@ class EcommApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => SignUpCubit()),
         BlocProvider(create: (context) => LoginCubit()),
+        BlocProvider(create: (context) => ForgotPasswordCubit()),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

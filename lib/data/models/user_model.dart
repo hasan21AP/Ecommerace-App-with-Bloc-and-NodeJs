@@ -1,16 +1,18 @@
 class UserModel {
   String? username;
-  final String email;
+  final String? email;
   final String? password;
   final String? id;
   final bool? isVerified;
+  final String? verificationCode;
 
   UserModel({
     this.username = '',
-    required this.email,
+    this.email,
     this.password,
     this.id,
     this.isVerified,
+    this.verificationCode,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class UserModel {
       password: json['password'],
       id: json['_id'],
       isVerified: json['isVerified'],
+      verificationCode: json['code'],
     );
   }
 
@@ -27,5 +30,6 @@ class UserModel {
     'name': username,
     'email': email,
     'password': password,
+    'code': verificationCode,
   };
 }

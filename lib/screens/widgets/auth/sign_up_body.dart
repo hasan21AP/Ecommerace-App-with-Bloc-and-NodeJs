@@ -5,13 +5,13 @@ import 'package:ecomm_app/core/constants/images.dart';
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/core/constants/sytles.dart';
 import 'package:ecomm_app/core/customs/custom_spaces.dart';
+import 'package:ecomm_app/core/customs/models/app/custom_loading_indicator.dart';
 import 'package:ecomm_app/core/functions/custom_dialogs.dart';
-import 'package:ecomm_app/core/utils/size_config.dart';
 import 'package:ecomm_app/core/customs/models/auth/general_text_field_models.dart';
 import 'package:ecomm_app/core/customs/models/auth/login_model/bottom_model.dart';
 import 'package:ecomm_app/core/customs/models/auth/password_text_field_model.dart';
 import 'package:ecomm_app/core/customs/models/button_models/button_model.dart';
-import 'package:ecomm_app/manager/sign_up_cubit/sign_up_cubit.dart';
+import 'package:ecomm_app/manager/sign_up/sign_up_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -40,7 +40,7 @@ class SignUpBody extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    state.error,
+                    state.error.message,
                     style: AppStyles.titleSmall.copyWith(
                       color: AppColors.kWhiteColor,
                     ),
@@ -126,17 +126,7 @@ class SignUpBody extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (state is SignUpLoading)
-                  Container(
-                    width: SizeConfig.screenWidth!,
-                    height: SizeConfig.screenHeight!,
-                    color: AppColors.kBlackColor.withValues(alpha: 0.5),
-                    child: Center(
-                      child: const CircularProgressIndicator(
-                        color: AppColors.kMainColor,
-                      ),
-                    ),
-                  ),
+                if (state is SignUpLoading) CustomLoadingIndicator(),
               ],
             );
           },

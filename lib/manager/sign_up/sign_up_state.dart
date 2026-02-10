@@ -18,7 +18,7 @@ final class SignUpSuccess extends SignUpState {
 }
 
 final class SignUpFailure extends SignUpState {
-  final String error;
+  final ErrorModel error;
 
   const SignUpFailure({required this.error});
 }

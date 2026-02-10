@@ -5,7 +5,7 @@ class AppServices {
   late SharedPreferences sharedPreferences;
   AppServices._internal();
 
-  static get instance => _instance;
+  static AppServices get instance => _instance;
 
   Future<AppServices> init() async {
     sharedPreferences = await SharedPreferences.getInstance();

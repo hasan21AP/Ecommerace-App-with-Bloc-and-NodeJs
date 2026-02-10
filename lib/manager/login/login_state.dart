@@ -18,7 +18,7 @@ final class LoginSucess extends LoginState {
 }
 
 final class LoginFailer extends LoginState {
-  final String error;
+  final ErrorModel error;
 
   const LoginFailer({required this.error});
 }

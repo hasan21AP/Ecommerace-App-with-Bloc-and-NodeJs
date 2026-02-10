@@ -1,28 +1,23 @@
-import 'package:ecomm_app/core/constants/colors.dart';
-import 'package:ecomm_app/core/constants/routes_names.dart';
+import 'dart:developer';
+
 import 'package:ecomm_app/screens/widgets/auth/reset_password_body.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class ResetPasswordView extends StatelessWidget {
-  const ResetPasswordView({super.key});
+  const ResetPasswordView({super.key, required this.info});
+
+  final Map<String, String> info;
 
   @override
   Widget build(BuildContext context) {
+    log("Email: ${info['email']} , Code: ${info['code']}");
     return Scaffold(
-      appBar: AppBar(
-        leading: InkWell(
-          onTap: () {
-            GoRouter.of(context).pushReplacement(AppRoutes.login);
-          },
-          enableFeedback: false,
-          child: const Icon(Icons.navigate_before),
+      body: SafeArea(
+        child: ResetPasswordBody(
+          email: info['email'] ?? '',
+          code: info['email'] ?? '',
         ),
-        backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.kMainColor,
-        elevation: 0.0,
       ),
-      body: SafeArea(child: ResetPasswordBody()),
     );
   }
 }

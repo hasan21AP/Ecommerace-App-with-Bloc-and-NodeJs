@@ -5,6 +5,7 @@ import 'package:ecomm_app/core/constants/images.dart';
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/core/constants/sytles.dart';
 import 'package:ecomm_app/core/customs/custom_spaces.dart';
+import 'package:ecomm_app/core/customs/models/app/custom_loading_indicator.dart';
 import 'package:ecomm_app/core/utils/size_config.dart';
 import 'package:ecomm_app/core/customs/models/auth/center_line_seperation/center_line_seperation.dart';
 import 'package:ecomm_app/core/customs/models/auth/general_text_field_models.dart';
@@ -13,7 +14,7 @@ import 'package:ecomm_app/core/customs/models/auth/on_pressed_text_model.dart';
 import 'package:ecomm_app/core/customs/models/auth/password_text_field_model.dart';
 import 'package:ecomm_app/core/customs/models/button_models/button_model.dart';
 import 'package:ecomm_app/core/customs/models/button_models/icon_button_model.dart';
-import 'package:ecomm_app/manager/login_cubit/login_cubit.dart';
+import 'package:ecomm_app/manager/login/login_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -37,7 +38,7 @@ class LoginBody extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    state.error,
+                    state.error.message,
                     style: AppStyles.titleSmall.copyWith(
                       color: AppColors.kWhiteColor,
                     ),
@@ -102,9 +103,7 @@ class LoginBody extends StatelessWidget {
                       OnPresseTextModel(
                         text: 'Forgot Password?',
                         onTap: () {
-                          GoRouter.of(
-                            context,
-                          ).pushReplacement(AppRoutes.resetPassword);
+                          controller.goToForgotPasswordPage(context);
                         },
                       ),
                       const VerticalSpace(value: 1),
@@ -128,17 +127,7 @@ class LoginBody extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (state is LoginLoading)
-                  Container(
-                    width: SizeConfig.screenWidth!,
-                    height: SizeConfig.screenHeight!,
-                    color: AppColors.kBlackColor.withValues(alpha: 0.5),
-                    child: Center(
-                      child: const CircularProgressIndicator(
-                        color: AppColors.kMainColor,
-                      ),
-                    ),
-                  ),
+                if (state is LoginLoading) CustomLoadingIndicator(),
               ],
             );
           },

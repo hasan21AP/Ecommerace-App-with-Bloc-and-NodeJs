@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/data/api/auth_api.dart';
+import 'package:ecomm_app/data/api/auth_api_impl.dart';
+import 'package:ecomm_app/data/models/error_model.dart';
 import 'package:ecomm_app/data/models/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +15,7 @@ part 'sign_up_state.dart';
 class SignUpCubit extends Cubit<SignUpState> {
   SignUpCubit() : super(SignUpInitial());
 
-  final AuthApi _api = AuthApi();
+  final AuthApi _api = AuthApiImpl();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController username = TextEditingController();
   TextEditingController email = TextEditingController();

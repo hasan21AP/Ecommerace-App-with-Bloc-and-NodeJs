@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:ecomm_app/core/constants/routes_names.dart';
 import 'package:ecomm_app/data/api/auth_api.dart';
+import 'package:ecomm_app/data/api/auth_api_impl.dart';
+import 'package:ecomm_app/data/models/error_model.dart';
 import 'package:ecomm_app/data/models/user_model.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +15,7 @@ part 'login_state.dart';
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitial());
 
-  final AuthApi _api = AuthApi();
-  final GoogleAuthService _googleAuthService = GoogleAuthService();
+  final AuthApi _api = AuthApiImpl();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   TextEditingController email = TextEditingController();
   TextEditingController password = TextEditingController();
@@ -45,7 +46,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> googleLogin() async {
     emit(LoginLoading());
-    var result = await _googleAuthService.signIn();
+    var result = await _api.googleLogin();
     result.fold(
       (user) {
         emit(LoginSucess(user: user));
@@ -60,5 +61,9 @@ class LoginCubit extends Cubit<LoginState> {
     email.clear();
     password.clear();
     GoRouter.of(context).pushReplacement(AppRoutes.home);
+  }
+
+  void goToForgotPasswordPage(BuildContext context) {
+    GoRouter.of(context).pushReplacement(AppRoutes.forgotPassword);
   }
 }
